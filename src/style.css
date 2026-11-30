@@ -1,0 +1,141 @@
+/* ==========================================================================
+   完美许愿器 · 黑曜石契约剧场 Design Tokens & 全局基础样式
+   ========================================================================== */
+
+:root {
+  /* 背景与表面层次 */
+  --bg-abyss: #07060b;
+  --bg-void: #0d0b14;
+  --bg-surface: rgba(18, 15, 29, 0.78);
+  --bg-surface-solid: #120f1d;
+  --bg-surface-elevated: rgba(26, 21, 42, 0.88);
+
+  /* 核心色彩 */
+  --gold-primary: #d4af37;
+  --gold-bright: #f3dc92;
+  --gold-muted: rgba(212, 175, 55, 0.35);
+  --gold-subtle: rgba(212, 175, 55, 0.14);
+
+  --arcane-purple: #a855f7;
+  --arcane-deep: #6d28d9;
+  --arcane-glow: rgba(168, 85, 247, 0.35);
+
+  --crimson-primary: #e11d48;
+  --crimson-bright: #ff3366;
+  --crimson-glow: rgba(225, 29, 72, 0.38);
+
+  --emerald-ok: #10b981;
+
+  /* 文本色彩 */
+  --text-primary: #f4efe6;
+  --text-secondary: #b5aec2;
+  --text-muted: #766f85;
+
+  /* 边框与圆角 */
+  --border-subtle: rgba(244, 239, 230, 0.09);
+  --border-gold: rgba(212, 175, 55, 0.32);
+  --border-purple: rgba(168, 85, 247, 0.4);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* 字体栈（零外部阻塞，中英混排极具仪式感） */
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'STSong', 'Georgia', 'Times New Roman', serif;
+  --font-display-en: 'Baskerville', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Courier New', monospace;
+
+  /* 动效曲线 */
+  --ease-dramatic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* 自定义暗黑鎏金滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-abyss);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* 选中文字：魔女紫光晕 */
+::selection {
+  background-color: rgba(168, 85, 247, 0.35);
+  color: var(--gold-bright);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* 通用戏剧化过渡 */
+.stage-fade-enter-active,
+.stage-fade-leave-active {
+  transition: opacity 0.45s var(--ease-dramatic), transform 0.45s var(--ease-dramatic), filter 0.45s ease;
+}
+
+.stage-fade-enter-from {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  filter: blur(4px);
+}
+
+.stage-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.98);
+  filter: blur(4px);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.35s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
